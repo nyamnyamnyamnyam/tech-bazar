@@ -1,17 +1,9 @@
-import React from 'react'
-import { getCategories } from '../api'
-import { useState } from 'react'
-import { useEffect } from 'react'
+import React, { useContext } from 'react'
 import CategoryCard from '../components/CategoryCard'
+import { CategContext } from '../components/CategContext'
 
 const Home = () => {
-    const [categories, setCategories] = useState(null)
-
-    useEffect(() => {
-      getCategories().then(setCategories)
-    }, [])
-    
-    categories && console.log(categories)
+  const { categories } = useContext(CategContext)
 
   return (
     <div className='grid grid-cols-1 min-[520px]:grid-cols-2 min-[670px]:grid-cols-4 gap-4 p-2'>
@@ -23,4 +15,3 @@ const Home = () => {
 }
 
 export default Home
-

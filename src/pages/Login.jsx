@@ -3,7 +3,6 @@ import { GoogleAuthProvider } from 'firebase/auth'
 import React, { useState } from 'react'
 import { auth } from '../firebase'
 import { useNavigate } from 'react-router'
-import { SaveUsers } from '../api'
 
 const provider = new GoogleAuthProvider()
 
@@ -21,8 +20,8 @@ const Login = () => {
     setLoading(true)
     setLoginError('')
     try {
-      const result = await signInWithPopup(auth, provider)
-      await SaveUsers(result.user)
+      await signInWithPopup(auth, provider)
+      // A Firestore-ba mentést a UserContext onAuthStateChanged-je végzi.
       navigate('/')
     } catch (error) {
       if (!IGNORED_ERRORS.includes(error.code)) {

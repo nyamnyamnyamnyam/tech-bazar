@@ -2,7 +2,7 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /user/{userId} {
+    match /users/{userId} {
       allow get: if request.auth != null
                  && request.auth.uid == userId;
 
@@ -22,6 +22,23 @@ service cloud.firestore {
     match /categories/{categoryId} {
       allow read: if true;
       allow write: if false;
+    }
+
+    match /condition/{conditionId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /avatars/{userId} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == userId;
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
     }
   }
 }

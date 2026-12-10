@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import { browserSessionPersistence, getAuth, setPersistence } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
@@ -16,3 +16,7 @@ const app = initializeApp(firebaseConfig);
 
 export const db = getFirestore(app)
 export const auth = getAuth(app) // hitelesítésért felel
+
+// A bejelentkezés csak az adott böngészőfülön él: a fül/böngésző bezárása után
+// a felhasználó újra kijelentkezett állapotban nyitja meg az oldalt.
+setPersistence(auth, browserSessionPersistence)

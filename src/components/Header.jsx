@@ -33,17 +33,23 @@ export const Header = () => {
           <NavLink className={navLinkClass} to="/products">
             Termékek
           </NavLink>
+          {isLoggedIn &&
+            <NavLink className={navLinkClass} to="/add-product">
+              Hirdetés Feladása
+            </NavLink>
+          }
+          
 
           {isLoggedIn ? (
             <>
-              <div className="w-10 h-10 rounded-full overflow-hidden">
+              <NavLink to="/profile" title={user?.displayName} className="w-10 h-10 rounded-full overflow-hidden">
                 <img
                   src={user?.photoURL}
                   alt="user"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
-              </div>
+              </NavLink>
               <button onClick={handleLogout} className={navLinkClass({ isActive: false })}>
                 <IoLogOut />
               </button>
